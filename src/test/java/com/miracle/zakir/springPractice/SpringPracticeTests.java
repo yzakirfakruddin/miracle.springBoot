@@ -1,10 +1,10 @@
-package com.miracle.zakir.module1Introduction;
+package com.miracle.zakir.springPractice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Module1IntroductionApplicationTests {
+class SpringPracticeTests {
 
 	@Test
 	void contextLoads() {

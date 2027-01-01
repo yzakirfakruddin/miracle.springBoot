@@ -1,0 +1,14 @@
+package com.miracle.zakir.springPractice;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SpringPractice{
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringPractice.class, args);
+
+	}
+
+}

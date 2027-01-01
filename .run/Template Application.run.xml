@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="true" type="Application" factoryName="Application">
-    <module name="module1Introduction" />
+    <module name="springPractice" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>

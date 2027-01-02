@@ -53,6 +53,8 @@ public class EmployeeController {
 
     @PatchMapping(path = "{employeeId}")
     public ResponseEntity<EmployeeDTO> updatePartialEmployeeById(@PathVariable(name = "employeeId") Long id, @RequestBody Map<String, Object> updates) {
-        return ResponseEntity.ok(employeeServiceObj.updatePartialEmployeeById(id, updates));
+        EmployeeDTO employeeDTO = employeeServiceObj.updatePartialEmployeeById(id, updates);
+        if (employeeDTO == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(employeeDTO);
     }
 }

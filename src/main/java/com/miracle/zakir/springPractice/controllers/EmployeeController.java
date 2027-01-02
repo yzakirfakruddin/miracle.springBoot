@@ -1,48 +1,43 @@
 package com.miracle.zakir.springPractice.controllers;
 
 import com.miracle.zakir.springPractice.dto.EmployeeDTO;
-import com.miracle.zakir.springPractice.entities.EmployeeEntity;
-import com.miracle.zakir.springPractice.repositories.EmployeeRepository;
+import com.miracle.zakir.springPractice.services.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping(path = "/employee")
 public class EmployeeController {
 
-    private final EmployeeRepository employeeRepository;
+    private final EmployeeService employeeServiceObj;
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    public EmployeeController(EmployeeService employeeServiceObj) {
+        this.employeeServiceObj = employeeServiceObj;
     }
 
     @GetMapping(path = "{employeeId}")
-    public EmployeeEntity getEmployeeById(@PathVariable(name = "employeeId") Long id) {
-        return employeeRepository.findById(id).orElse(null);
+    public EmployeeDTO getEmployeeById(@PathVariable(name = "employeeId") Long id) {
+        return employeeServiceObj.getEmployeeById(id);
     }
 
     @GetMapping
-    public List<EmployeeEntity> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeDTO> getAllEmployees() {
+        return employeeServiceObj.getAllEmployees();
     }
 
     @PostMapping
-    public EmployeeEntity saveEmployee(@RequestBody EmployeeEntity employee) {
-        employee.setIsActive(true);
-        employee.setDateOfJoining(LocalDate.now());
-        employeeRepository.save(employee);
-        return employee;
+    public EmployeeDTO saveEmployee(@RequestBody EmployeeDTO employeeDTO) {
+        return employeeServiceObj.saveEmployee(employeeDTO);
     }
 
-    @PutMapping
-    public String updateEmployee() {
-        return "Hi form Put";
-    }
-
-    @PatchMapping
-    public String updateEmployee(@RequestBody EmployeeDTO employeeDTO) {
-        return "Hi form Patch";
-    }
+//    @PutMapping
+//    public String updateEmployee() {
+//        return "Hi form Put";
+//    }
+//
+//    @PatchMapping
+//    public String updateEmployee(@RequestBody EmployeeDTO employeeDTO) {
+//        return "Hi form Patch";
+//    }
 }
